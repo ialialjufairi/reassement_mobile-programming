@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-controller">
+    <device id="iphone16pro" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Tasks-->
+        <scene sceneID="todo-list-scene">
+            <objects>
+                <tableViewController id="todo-list-vc" customClass="ToDoTableViewController" customModule="ToDoList" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="todo-table">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" red="0.95" green="0.96" blue="0.98" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <inset key="separatorInset" minX="0" minY="0" maxX="0" maxY="0"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="ToDoCellIdentifier" rowHeight="100" id="todo-cell" customClass="ToDoCell" customModule="ToDoList" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="50" width="402" height="100"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="todo-cell" id="cell-content">
+                                    <rect key="frame" x="0.0" y="0.0" width="402" height="100"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="card-container">
+                                            <rect key="frame" x="16" y="8" width="370" height="84"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="complete-button">
+                                                    <rect key="frame" x="16" y="27" width="32" height="30"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="32" id="btn-width"/>
+                                                        <constraint firstAttribute="height" constant="30" id="btn-height"/>
+                                                    </constraints>
+                                                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                    <state key="normal" image="circle" catalog="system">
+                                                        <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="26" scale="default" weight="regular"/>
+                                                    </state>
+                                                    <state key="selected" image="checkmark.circle.fill" catalog="system">
+                                                        <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="26" scale="default" weight="regular"/>
+                                                    </state>
+                                                    <connections>
+                                                        <action selector="completeButtonTapped:" destination="todo-cell" eventType="touchUpInside" id="btn-action"/>
+                                                    </connections>
+                                                </button>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="title-label">
+                                                    <rect key="frame" x="60" y="16" width="250" height="24"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                                                    <color key="textColor" red="0.13" green="0.13" blue="0.16" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="chevron-icon">
+                                                    <rect key="frame" x="334" y="33.666666666666664" width="20" height="16.666666666666664"/>
+                                                    <color key="tintColor" red="0.7" green="0.7" blue="0.73" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="20" id="chevron-width"/>
+                                                        <constraint firstAttribute="height" constant="20" id="chevron-height"/>
+                                                    </constraints>
+                                                </imageView>
+                                            </subviews>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstItem="complete-button" firstAttribute="leading" secondItem="card-container" secondAttribute="leading" constant="16" id="btn-lead"/>
+                                                <constraint firstItem="complete-button" firstAttribute="centerY" secondItem="card-container" secondAttribute="centerY" id="btn-center-y"/>
+                                                <constraint firstItem="title-label" firstAttribute="leading" secondItem="complete-button" secondAttribute="trailing" constant="12" id="lbl-lead"/>
+                                                <constraint firstItem="title-label" firstAttribute="top" secondItem="card-container" secondAttribute="top" constant="16" id="lbl-top"/>
+                                                <constraint firstItem="chevron-icon" firstAttribute="centerY" secondItem="card-container" secondAttribute="centerY" id="chevron-cy"/>
+                                                <constraint firstAttribute="trailing" secondItem="chevron-icon" secondAttribute="trailing" constant="16" id="chevron-trail"/>
+                                                <constraint firstItem="chevron-icon" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="title-label" secondAttribute="trailing" constant="8" id="lbl-trail"/>
+                                            </constraints>
+                                        </view>
+                                    </subviews>
+                                    <color key="backgroundColor" red="0.95" green="0.96" blue="0.98" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <constraints>
+                                        <constraint firstItem="card-container" firstAttribute="leading" secondItem="cell-content" secondAttribute="leading" constant="16" id="card-lead"/>
+                                        <constraint firstAttribute="trailing" secondItem="card-container" secondAttribute="trailing" constant="16" id="card-trail"/>
+                                        <constraint firstItem="card-container" firstAttribute="top" secondItem="cell-content" secondAttribute="top" constant="8" id="card-top"/>
+                                        <constraint firstAttribute="bottom" secondItem="card-container" secondAttribute="bottom" constant="8" id="card-bottom"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <color key="backgroundColor" red="0.95" green="0.96" blue="0.98" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <connections>
+                                    <outlet property="cardContainer" destination="card-container" id="cell-out-card"/>
+                                    <outlet property="isCompleteButton" destination="complete-button" id="cell-out-btn"/>
+                                    <outlet property="titleLabel" destination="title-label" id="cell-out-title"/>
+                                    <segue destination="detail-nav" kind="presentation" identifier="editToDo" modalPresentationStyle="pageSheet" id="edit-segue"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="todo-list-vc" id="table-datasource"/>
+                            <outlet property="delegate" destination="todo-list-vc" id="table-delegate"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Tasks" largeTitleDisplayMode="always" id="list-nav-item">
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="add-button">
+                            <connections>
+                                <segue destination="detail-nav" kind="presentation" identifier="addToDo" modalPresentationStyle="pageSheet" id="add-segue"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="list-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <exit id="list-exit" userLabel="Exit" sceneMemberID="exit"/>
+            </objects>
+            <point key="canvasLocation" x="1000" y="0"/>
+        </scene>
+        <!--Detail-->
+        <scene sceneID="detail-scene">
+            <objects>
+                <tableViewController id="detail-vc" customClass="ToDoDetailTableViewController" customModule="ToDoList" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" id="detail-table">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" red="0.95" green="0.96" blue="0.98" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <sections>
+                            <tableViewSection headerTitle="TITLE" id="title-section">
+                                <cells>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" id="title-cell">
+                                        <rect key="frame" x="0.0" y="55.333333333333336" width="402" height="58"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="title-cell" id="title-cell-content">
+                                            <rect key="frame" x="0.0" y="0.0" width="402" height="58"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-complete-button">
+                                                    <rect key="frame" x="16" y="11" width="36" height="36"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="36" id="detail-btn-width"/>
+                                                        <constraint firstAttribute="height" constant="36" id="detail-btn-height"/>
+                                                    </constraints>
+                                                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                    <state key="normal" image="circle" catalog="system">
+                                                        <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="30" scale="default" weight="regular"/>
+                                                    </state>
+                                                    <state key="selected" image="checkmark.circle.fill" catalog="system">
+                                                        <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="30" scale="default" weight="regular"/>
+                                                    </state>
+                                                    <connections>
+                                                        <action selector="isCompleteButtonTapped:" destination="detail-vc" eventType="touchUpInside" id="detail-btn-action"/>
+                                                    </connections>
+                                                </button>
+                                                <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Task title" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="title-textfield">
+                                                    <rect key="frame" x="64" y="13" width="322" height="32"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="18"/>
+                                                    <textInputTraits key="textInputTraits" returnKeyType="done" enablesReturnKeyAutomatically="YES"/>
+                                                    <connections>
+                                                        <action selector="returnPressed:" destination="detail-vc" eventType="primaryActionTriggered" id="title-return"/>
+                                                        <action selector="textEditingChanged:" destination="detail-vc" eventType="editingChanged" id="title-changed"/>
+                                                    </connections>
+                                                </textField>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="detail-complete-button" firstAttribute="leading" secondItem="title-cell-content" secondAttribute="leading" constant="16" id="detail-btn-lead"/>
+                                                <constraint firstItem="detail-complete-button" firstAttribute="centerY" secondItem="title-cell-content" secondAttribute="centerY" id="detail-btn-cy"/>
+                                                <constraint firstItem="title-textfield" firstAttribute="leading" secondItem="detail-complete-button" secondAttribute="trailing" constant="12" id="title-tf-lead"/>
+                                                <constraint firstAttribute="trailing" secondItem="title-textfield" secondAttribute="trailing" constant="16" id="title-tf-trail"/>
+                                                <constraint firstItem="title-textfield" firstAttribute="centerY" secondItem="title-cell-content" secondAttribute="centerY" id="title-tf-cy"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                            <tableViewSection headerTitle="DETAILS" id="details-section">
+                                <cells>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" textLabel="date-label" style="IBUITableViewCellStyleDefault" id="date-cell">
+                                        <rect key="frame" x="0.0" y="169.33333333333334" width="402" height="43.666666666666664"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="date-cell" id="date-cell-content">
+                                            <rect key="frame" x="0.0" y="0.0" width="371" height="43.666666666666664"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Due Date" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="date-label">
+                                                    <rect key="frame" x="20" y="0.0" width="343" height="43.666666666666664"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" rowHeight="216" id="picker-cell">
+                                        <rect key="frame" x="0.0" y="213" width="402" height="216"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="picker-cell" id="picker-cell-content">
+                                            <rect key="frame" x="0.0" y="0.0" width="402" height="216"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <datePicker contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" datePickerMode="dateAndTime" minuteInterval="1" translatesAutoresizingMaskIntoConstraints="NO" id="date-picker">
+                                                    <rect key="frame" x="0.0" y="0.0" width="402" height="216"/>
+                                                    <connections>
+                                                        <action selector="datePickerChanged:" destination="detail-vc" eventType="valueChanged" id="picker-changed"/>
+                                                    </connections>
+                                                </datePicker>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="date-picker" firstAttribute="leading" secondItem="picker-cell-content" secondAttribute="leading" id="picker-lead"/>
+                                                <constraint firstAttribute="trailing" secondItem="date-picker" secondAttribute="trailing" id="picker-trail"/>
+                                                <constraint firstItem="date-picker" firstAttribute="top" secondItem="picker-cell-content" secondAttribute="top" id="picker-top"/>
+                                                <constraint firstAttribute="bottom" secondItem="date-picker" secondAttribute="bottom" id="picker-bottom"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" textLabel="category-text" detailTextLabel="category-detail" style="IBUITableViewCellStyleValue1" id="category-cell">
+                                        <rect key="frame" x="0.0" y="429" width="402" height="43.666666666666686"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="category-cell" id="category-cell-content">
+                                            <rect key="frame" x="0.0" y="0.0" width="371" height="43.666666666666664"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Category" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="category-text">
+                                                    <rect key="frame" x="20" y="15" width="65.333333333333329" height="14.333333333333334"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Personal" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="category-detail">
+                                                    <rect key="frame" x="298.33333333333331" y="15" width="44.666666666666686" height="14.333333333333334"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                            <tableViewSection headerTitle="NOTES" id="notes-section">
+                                <cells>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" rowHeight="200" id="notes-cell">
+                                        <rect key="frame" x="0.0" y="528.66666666666674" width="402" height="200"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMargingsFromSafeArea="NO" tableViewCell="notes-cell" id="notes-cell-content">
+                                            <rect key="frame" x="0.0" y="0.0" width="402" height="200"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="notes-textview">
+                                                    <rect key="frame" x="16" y="8" width="370" height="184"/>
+                                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                    <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                                    <color key="textColor" systemColor="labelColor"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                </textView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="notes-textview" firstAttribute="leading" secondItem="notes-cell-content" secondAttribute="leading" constant="16" id="notes-lead"/>
+                                                <constraint firstAttribute="trailing" secondItem="notes-textview" secondAttribute="trailing" constant="16" id="notes-trail"/>
+                                                <constraint firstItem="notes-textview" firstAttribute="top" secondItem="notes-cell-content" secondAttribute="top" constant="8" id="notes-top"/>
+                                                <constraint firstAttribute="bottom" secondItem="notes-textview" secondAttribute="bottom" constant="8" id="notes-bottom"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                        </sections>
+                        <connections>
+                            <outlet property="dataSource" destination="detail-vc" id="detail-datasource"/>
+                            <outlet property="delegate" destination="detail-vc" id="detail-delegate"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Task" id="detail-nav-item">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="cancel-button">
+                            <connections>
+                                <segue destination="list-exit" kind="unwind" unwindAction="unwindToToDoListWithSegue:" id="cancel-unwind"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" enabled="NO" systemItem="save" id="save-button">
+                            <connections>
+                                <segue destination="list-exit" kind="unwind" identifier="saveUnwind" unwindAction="unwindToToDoListWithSegue:" id="save-unwind"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="dueDateDatePicker" destination="date-picker" id="out-picker"/>
+                        <outlet property="dueDateLabel" destination="date-label" id="out-date-label"/>
+                        <outlet property="isCompleteButton" destination="detail-complete-button" id="out-complete-btn"/>
+                        <outlet property="notesTextView" destination="notes-textview" id="out-notes"/>
+                        <outlet property="saveButton" destination="save-button" id="out-save-btn"/>
+                        <outlet property="titleTextField" destination="title-textfield" id="out-title"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="detail-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2600" y="0"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="detail-nav-scene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="detail-nav" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="detail-nav-bar">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="56"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="detail-vc" kind="relationship" relationship="rootViewController" id="detail-root-segue"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="detail-nav-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1800" y="0"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="nav-scene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="nav-controller" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="nav-bar">
+                        <rect key="frame" x="0.0" y="59" width="402" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="todo-list-vc" kind="relationship" relationship="rootViewController" id="root-segue"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-responder" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="200" y="0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="checkmark.circle.fill" catalog="system" width="128" height="123"/>
+        <image name="chevron.right" catalog="system" width="96" height="128"/>
+        <image name="circle" catalog="system" width="128" height="123"/>
+        <systemColor name="labelColor">
+            <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
